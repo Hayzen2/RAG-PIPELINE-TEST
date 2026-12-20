@@ -1,0 +1,28 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Testing and linting
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment variables
+.env
+.env.*
+!.env.sample
+
+# Generated articles and runtime data
+data/articles/
+data/state.json
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
