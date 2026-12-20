@@ -1,3 +1,8 @@
 requests
 beautifulsoup4
 markdownify
+google-genai
+python-dotenv
+tiktoken
+pytest
+ruff
