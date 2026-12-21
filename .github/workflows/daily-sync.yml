@@ -30,8 +30,12 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_FILE_SEARCH_ID: ${{ secrets.GEMINI_FILE_SEARCH_ID }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          GEMINI_EMBEDDING_MODEL: ${{ secrets.GEMINI_EMBEDDING_MODEL }}
         run: |
           docker run --rm \
             -e GEMINI_API_KEY \
             -e GEMINI_FILE_SEARCH_ID \
+            -e GEMINI_MODEL \
+            -e GEMINI_EMBEDDING_MODEL \
             rag-pipeline
