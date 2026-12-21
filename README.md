@@ -56,6 +56,11 @@ SHA-256 hashes are calculated from Markdown content and stored in Gemini documen
 - **Skipped:** Leave unchanged articles untouched.
 
 Each run logs added, updated, skipped, and failed articles, along with estimated chunks.
+## Daily Deployment
+
+The pipeline runs daily at 17:30 (UTC+7) in a Docker container hosted by GitHub Actions.
+
+- [Latest successful job logs](https://github.com/Hayzen2/RAG-PIPELINE-TEST/actions/runs/50770450111)
 
 ## Docker
 
@@ -78,9 +83,9 @@ ruff check . && ruff format --check . && python -m pytest -v
 - [x] Article scraping and Markdown conversion
 - [x] Gemini File Search and AI assistant
 - [x] Incremental synchronization implementation
-- [ ] Verify incremental synchronization
-- [ ] Docker and scheduled deployment
-- [ ] Daily job logs
+- [x] Verify incremental synchronization
+- [x] Docker and scheduled deployment
+- [x] Daily job logs
 - [ ] AI Studio screenshot
 
 ## References
