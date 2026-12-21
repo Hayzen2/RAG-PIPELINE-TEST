@@ -1,10 +1,9 @@
 name: Daily Knowledge Sync
 
 on:
-  # Schedule the workflow to run daily at 17:30 (UTC+7) in the Asia/Ho_Chi_Minh timezone
+  # Schedule the workflow to run daily at 
   schedule:
-    - cron: "30 17 * * *"
-      timezone: "Asia/Ho_Chi_Minh"
+    - cron: "0 12 * * *" # Runs at 12:00 UTC (19:00 UTC+7) every day
   workflow_dispatch:
 
 permissions:
