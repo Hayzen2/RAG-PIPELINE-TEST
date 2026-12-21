@@ -21,7 +21,7 @@ pip install -r requirements.txt
 cp .env.sample .env
 ```
 
-Set `GEMINI_API_KEY` and `GEMINI_MODEL` in `.env`.
+Set `GEMINI_API_KEY`, `GEMINI_MODEL`, and `GEMINI_EMBEDDING_MODEL` in `.env`.
 
 Create a File Search store once:
 
@@ -56,11 +56,14 @@ SHA-256 hashes are calculated from Markdown content and stored in Gemini documen
 - **Skipped:** Leave unchanged articles untouched.
 
 Each run logs added, updated, skipped, and failed articles, along with estimated chunks.
+
 ## Daily Deployment
 
-The pipeline runs daily at 17:30 (UTC+7) in a Docker container hosted by GitHub Actions.
+The [CircleCI workflow](.circleci/config.yml) builds the Docker image and runs `main.py` once per scheduled trigger on `main`. The daily target is **20:00 UTC+7** (13:00 UTC).
 
-- [Latest successful job logs](https://github.com/Hayzen2/RAG-PIPELINE-TEST/actions/runs/50775009053)
+In CircleCI Project Settings, add `GEMINI_API_KEY` and `GEMINI_FILE_SEARCH_ID` as environment variables. Set the `daily-sync` trigger to run once at 13:00 UTC every day on `main`.
+
+Open [CircleCI pipeline history](https://app.circleci.com/pipelines/github/Hayzen2/RAG-PIPELINE-TEST) and select **daily-sync → synchronize → Sync changed articles to Gemini File Search** for the job logs.
 
 ## Assistant Demo
 
@@ -81,19 +84,10 @@ The container executes the pipeline once and exits.
 ## Testing and Code Quality
 
 ```bash
-pip install -r requirements-dev.txt
-ruff check . && ruff format --check . && python -m pytest -v
+python -m pytest -v
+ruff check .
+ruff format --check .
 ```
-
-## Progress
-
-- [x] Article scraping and Markdown conversion
-- [x] Gemini File Search and AI assistant
-- [x] Incremental synchronization implementation
-- [x] Verify incremental synchronization
-- [x] Docker and scheduled deployment
-- [x] Daily job logs
-- [x] AI Studio screenshot
 
 ## References
 
