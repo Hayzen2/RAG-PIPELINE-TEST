@@ -63,7 +63,7 @@ The [CircleCI workflow](.circleci/config.yml) builds the Docker image and runs `
 
 In CircleCI Project Settings, add `GEMINI_API_KEY` and `GEMINI_FILE_SEARCH_ID` as environment variables. Set the `daily-sync` trigger to run once at 13:00 UTC every day on `main`.
 
-Open [CircleCI pipeline history](https://app.circleci.com/pipelines/github/Hayzen2/RAG-PIPELINE-TEST) and select **daily-sync → synchronize → Sync changed articles to Gemini File Search** for the job logs.
+[First scheduled run logs](https://app.circleci.com/jobs/github/Hayzen2/RAG-PIPELINE-TEST/1) · 399 added, 0 updated, 0 skipped, 0 failed, 990 estimated chunks.
 
 ## Assistant Demo
 
