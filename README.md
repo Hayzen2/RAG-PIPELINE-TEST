@@ -60,7 +60,14 @@ Each run logs added, updated, skipped, and failed articles, along with estimated
 
 The pipeline runs daily at 17:30 (UTC+7) in a Docker container hosted by GitHub Actions.
 
-- [Latest successful job logs](https://github.com/Hayzen2/RAG-PIPELINE-TEST/actions/runs/50770450111)
+- [Latest successful job logs](https://github.com/Hayzen2/RAG-PIPELINE-TEST/actions/runs/50775009053)
+
+## Assistant Demo
+
+Tested in Google AI Studio Build using the Gemini File Search
+store populated by the Python ingestion pipeline.
+
+![Assistant response with citations](docs/assistant-screenshot.png)
 
 ## Docker
 
@@ -86,7 +93,7 @@ ruff check . && ruff format --check . && python -m pytest -v
 - [x] Verify incremental synchronization
 - [x] Docker and scheduled deployment
 - [x] Daily job logs
-- [ ] AI Studio screenshot
+- [x] AI Studio screenshot
 
 ## References
 
