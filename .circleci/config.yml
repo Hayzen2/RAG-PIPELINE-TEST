@@ -1,0 +1,33 @@
+version: 2.1
+
+jobs:
+  synchronize:
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - checkout
+      - setup_remote_docker
+      - run:
+          name: Build the sync image
+          command: docker build -t rag-pipeline .
+      - run:
+          name: Sync changed articles to Gemini File Search
+          no_output_timeout: 30m
+          command: |
+            : "${GEMINI_API_KEY:?Set GEMINI_API_KEY in CircleCI}"
+            : "${GEMINI_FILE_SEARCH_ID:?Set GEMINI_FILE_SEARCH_ID in CircleCI}"
+            docker run --rm \
+              -e GEMINI_API_KEY \
+              -e GEMINI_FILE_SEARCH_ID \
+              rag-pipeline
+
+workflows:
+  # Set the CircleCI schedule trigger to 0 13 * * * UTC (20:00 UTC+7).
+  daily-sync:
+    when:
+      equal: [schedule, << pipeline.trigger.type >>]
+    jobs:
+      - synchronize:
+          filters:
+            branches:
+              only: main
